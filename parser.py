@@ -100,7 +100,7 @@ def parse_markdown(text: str) -> Document:
     
     def flush_block():
         nonlocal current_block, current_block_lines
-        if not current_block_lines:
+        if not current_block_lines and current_block != 'list':
             return
         
         if current_block == 'paragraph':
