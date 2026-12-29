@@ -6,7 +6,6 @@ from typing import List, Dict, Any, Tuple, Optional
 from layout import PageGeometry, LayoutEngine, Paragraph, Line, LineItem
 from typography import Typography
 from parser import Document, BlockNode, InlineNode
-import os
 
 
 class PDFRenderer:
@@ -267,10 +266,6 @@ class PDFRenderer:
         self.end_page()
         self.canvas.save()
 
-        # Save temp copy and reset for second pass with TOC
-        temp_path = self.output_path + '.tmp'
-        os.rename(self.output_path, temp_path)
-
         # Estimate TOC pages needed
         toc_lines = len(self.toc_entries) + 3
         toc_pages = max(1, (toc_lines * 14) // int(self.geometry.text_height // 14))
@@ -297,7 +292,4 @@ class PDFRenderer:
         self.end_page()
         self.canvas.save()
 
-        # Clean up temp file
-        if os.path.exists(temp_path):
-            os.remove(temp_path)
         return self.output_path
