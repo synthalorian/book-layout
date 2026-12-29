@@ -219,8 +219,8 @@ def parse_markdown(text: str) -> Document:
                     break
                 if re.match(r'^([\*\-\+])\s+', next_stripped):
                     break
-                
-                # Continuation line (indented or not)
+                if re.match(r'^#{1,6}\s+', next_stripped):
+                    break
                 current_item_lines.append(next_stripped)
                 i += 1
             
