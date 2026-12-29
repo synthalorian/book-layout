@@ -73,6 +73,34 @@ def test_render_chapter_starts_a_new_page_when_the_next_block_does_not_fit(tmp_p
     assert renderer.canvas.drawString.call_args_list[-1].args[2] == '2'
 
 
+def test_render_chapter_draws_footer_on_every_automatic_page(tmp_path):
+    geometry = PageGeometry(
+        width=200,
+        height=180,
+        margin_top=30,
+        margin_bottom=30,
+        margin_left=30,
+        margin_right=30,
+    )
+    typography = Typography()
+    block = BlockNode(type='code_block', content='one\ntwo\nthree')
+    probe = LayoutEngine(geometry, typography).layout_block(block, geometry.text_width)
+    needed = probe.height + probe.space_before + probe.space_after
+    geometry.height = geometry.margin_top + geometry.margin_bottom + needed + 10
+    chapter = BlockNode(type='chapter', children=[block, block])
+    renderer = PDFRenderer(geometry, typography, str(tmp_path / 'book.pdf'))
+    renderer.canvas = MagicMock()
+
+    renderer.render_chapter(chapter, first_chapter=True)
+
+    footers = [
+        entry.args[2]
+        for entry in renderer.canvas.drawString.call_args_list
+        if entry.args[1] == geometry.margin_bottom - 24
+    ]
+    assert footers == ['1', '2']
+
+
 def test_render_toc_paginates_entries_and_restores_solid_lines(tmp_path):
     geometry = PageGeometry(
         width=300,

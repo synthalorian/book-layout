@@ -161,6 +161,7 @@ class PDFRenderer:
             # Check if we need a new page
             needed_height = paragraph.height + paragraph.space_before + paragraph.space_after
             if self.current_y - needed_height < self.geometry.margin_bottom:
+                self.draw_footer()
                 self.new_page()
 
             self.current_y -= paragraph.space_before
@@ -179,6 +180,7 @@ class PDFRenderer:
                 for item in block.children:
                     item_para = layout_engine.layout_block(item, self.geometry.text_width)
                     if self.current_y - item_para.height < self.geometry.margin_bottom:
+                        self.draw_footer()
                         self.new_page()
                     self.current_y = self.render_paragraph(item_para, self.geometry.margin_left, self.current_y)
                 continue
