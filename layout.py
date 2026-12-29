@@ -286,8 +286,8 @@ class LayoutEngine:
                     item_width = available_width - self.typography.get_list_indent()
                     
                     lines = self.break_paragraph_into_lines(
-                        item.inline, font_name, font_size, item_width - bullet_width,
-                        indent=self.typography.get_list_indent()
+                        item.inline, font_name, font_size, item_width,
+                        indent=bullet_width
                     )
                     if lines:
                         lines[0].items.insert(0, LineItem(
