@@ -273,9 +273,10 @@ class LayoutEngine:
                 space_after=self.typography.get_paragraph_space_after()
             )
         
-        elif block.type == 'list':
+        elif block.type in ('list', 'list_item'):
             paragraphs = []
-            for item in block.children:
+            items = block.children if block.type == 'list' else [block]
+            for item in items:
                 if item.type == 'list_item':
                     font_name = self.typography.get_body_font()
                     font_size = self.typography.get_body_font_size()
@@ -305,7 +306,11 @@ class LayoutEngine:
                         space_after=2
                     ))
             
+            if block.type == 'list_item':
+                return paragraphs[0]
+
             total_height = sum(p.height + p.space_before + p.space_after for p in paragraphs)
+
             return Paragraph(
                 lines=[],
                 height=total_height,
